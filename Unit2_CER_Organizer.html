@@ -136,7 +136,7 @@ function sdsSha256(ascii){
   // ==============================
   var MASTER='67a783610d390c7fa2aee9b12fcdde807fbb3ced14cc37d31907f98e023b62b2';  // teacher master key: never rotates, opens every version
   var SKEY='sdsgate::'+location.pathname;
-  function winIndex(){return Math.floor((Date.now()-ANCHOR)/(WINDOW_DAYS*86400000));}
+  function winIndex(){var i=Math.floor((Date.now()-ANCHOR)/(WINDOW_DAYS*86400000));return (i>1&&i<7)?1:i;}  // December 2026 codes stay on through May 31, 2027
   var gate=document.getElementById('sdsgate'),
       inp=document.getElementById('sdsgate-pw'),
       go=document.getElementById('sdsgate-go'),
